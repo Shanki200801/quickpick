@@ -5,6 +5,14 @@ A **clipboard history** and **emoji picker** for Linux (X11, GTK3), inspired by
 
 ![Emoji picker](docs/emoji-picker.png)
 
+**Lightweight by design:** about **22 MB** while idle in the background, ~30 MB while open, and it frees
+its window and caches 60 s after closing. The emoji grid is a single canvas (not thousands of widgets),
+and emoji data loads only the first time you open the picker.
+
+Want a full Raycast-style launcher (apps, files, calculator, extensions) instead of just these two
+popups? Have a look at [Vicinae](https://github.com/vicinaehq/vicinae). QuickPick is the small option:
+no launcher, no Node runtime, and auto-paste with no extra permissions.
+
 | Hotkey | Opens |
 |---|---|
 | Super+V | Clipboard history — list + preview + details, filter by type, pin, delete |
@@ -22,7 +30,8 @@ Tab cycle category · Esc close
 
 ## How it works
 
-- Runs as one background process (`quickpick daemon`, autostarted) so popups open instantly.
+- Runs as one small background process (`quickpick daemon`, autostarted) so popups open instantly;
+  the UI is only built on first use and released again after 60 s hidden.
 - **CopyQ** captures and stores the clipboard (text, images, survives apps closing). QuickPick is
   only the UI, talking to CopyQ through `copyq eval`. It adds one CopyQ automatic command that
   stamps each new item with the time and source window (shown in the details pane).
