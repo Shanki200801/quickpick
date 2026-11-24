@@ -1,6 +1,9 @@
 # QuickPick
 
-Raycast-style **clipboard history** and **emoji picker** for Linux (X11, GTK3).
+A **clipboard history** and **emoji picker** for Linux (X11, GTK3), inspired by
+[Raycast](https://www.raycast.com)'s Clipboard History and Emoji Picker on macOS.
+
+![Emoji picker](docs/emoji-picker.png)
 
 | Hotkey | Opens |
 |---|---|
@@ -34,4 +37,34 @@ Tab cycle category · Esc close
     quickpick daemon              # start in background
     quickpick quit                # stop
 
-Requires: CopyQ, python3-gi (GTK 3), python3-xlib (auto-paste), IBus emoji dicts, Noto Color Emoji.
+## Install
+
+```
+sudo apt install copyq python3-gi gir1.2-gtk-3.0 gir1.2-ibus-1.0 python3-xlib fonts-noto-color-emoji
+git clone https://github.com/Shanki200801/quickpick ~/quickpick
+ln -s ~/quickpick/quickpick.py ~/.local/bin/quickpick
+copyq &                 # clipboard capture (QuickPick reads from it)
+quickpick daemon &      # add this to your autostart too
+```
+
+Then bind `quickpick clipboard` and `quickpick emoji` to hotkeys in your desktop's keyboard settings
+(Cinnamon: Keyboard → Shortcuts → Custom). Optional: hide CopyQ's own UI with
+`copyq config disable_tray true; copyq config hide_main_window true`.
+
+## Credits
+
+- **Design inspiration:** [Raycast](https://www.raycast.com) — the layout, list + preview pane, footer
+  key hints and emoji grid are modelled on its Clipboard History and Emoji Picker. QuickPick is an
+  independent project, not affiliated with or endorsed by Raycast, and contains none of its code or assets.
+- **[CopyQ](https://github.com/hluk/CopyQ)** by Lukas Holecek (GPL-3.0) — does all clipboard capture
+  and storage; QuickPick talks to it through its scripting CLI and doesn't bundle it.
+- **[IBus](https://github.com/ibus/ibus)** (LGPL-2.1) — emoji dictionaries, built from
+  **[Unicode CLDR](https://cldr.unicode.org)** annotations (Unicode License), provide emoji names and keywords.
+- **[Noto Color Emoji](https://github.com/googlefonts/noto-emoji)** (OFL-1.1) — the emoji font.
+- **[GTK](https://gtk.org) / [PyGObject](https://pygobject.gnome.org)** (LGPL-2.1) — the UI toolkit.
+- **[python-xlib](https://github.com/python-xlib/python-xlib)** (LGPL-2.1) — sends the Ctrl+V for auto-paste.
+- Icons are your desktop icon theme's standard symbolic icons; none are bundled.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Applies to QuickPick's own code only; the projects above keep their own licenses.
