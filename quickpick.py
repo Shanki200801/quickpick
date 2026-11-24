@@ -350,6 +350,8 @@ class ClipboardView:
         it = self.selected()
         if not it:
             return
+        if os.environ.get("QP_DEBUG"):
+            print("activate", it["kind"], it["key"][:40], "filter", self.filter, "paste", paste, flush=True)
         self.app.hide()
 
         def go():
@@ -675,6 +677,7 @@ class QuickPick(Gtk.Application):
             return
         self.mode = mode
         self.stack.set_visible_child_name(mode)
+        self.clip_view.filter = self.emoji_view.filter = 0   # every open starts unfiltered
         self.entry.set_text("")
         self.placeholder.set_text("Type to filter entries…" if mode == "clipboard" else "Search emoji & symbols…")
         self.placeholder.show()
